@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#111827">
+    <title>AI Emotion & Video Analyzer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- AI Face Recognition Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">🧠 EmotionAI</div>
+        <span class="status" id="modelStatus">Loading AI...</span>
+    </header>
+
+    <main class="main">
+
+        <section class="hero">
+            <p class="tag">ARTIFICIAL INTELLIGENCE</p>
+            <h1>AI Emotion <span>Analyzer</span></h1>
+            <p>
+                Analyze visible facial expressions using AI.
+                Scan faces, analyze videos and view results.
+            </p>
+        </section>
+
+        <section class="dashboard">
+
+            <!-- CAMERA SECTION -->
+            <div class="panel">
+                <h2>📸 Live Camera Scan</h2>
+
+                <div class="camera-box">
+                    <video id="camera" autoplay muted playsinline></video>
+                    <div class="camera-overlay">
+                        <span>FACE SCANNER</span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button id="startCamera" disabled>
+                        Start Camera
+                    </button>
+
+                    <button id="scanFace" disabled>
+                        Scan Face
+                    </button>
+
+                    <button id="stopCamera" disabled class="secondary">
+                        Stop Camera
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIDEO SECTION -->
+            <div class="panel">
+                <h2>🎥 Video Emotion Analysis</h2>
+
+                <div class="upload-box">
+                    <div class="upload-icon">📁</div>
+                    <h3>Upload Your Video</h3>
+                    <p>Select a video from your device</p>
+
+                    <input type="file" id="videoUpload" accept="video/*">
+
+                    <label for="videoUpload" class="upload-button">
+                        Choose Video
+                    </label>
+                </div>
+
+                <video id="uploadedVideo" controls playsinline class="uploaded-video" hidden></video>
+
+                <button id="analyzeVideo" disabled>
+                    Analyze Video
+                </button>
+            </div>
+
+        </section>
+
+        <!-- RESULTS -->
+        <section class="panel results">
+
+            <h2>📊 Emotion Analysis Results</h2>
+
+            <div id="result">
+                <div class="result-icon">🤖</div>
+                <h3>Waiting for Analysis</h3>
+                <p>Start a camera scan or upload a video.</p>
+            </div>
+
+            <div id="emotionScores"></div>
+
+            <div id="alertBox" class="alert-box" hidden>
+                <h3>⚠️ Expression Alert</h3>
+                <p id="alertMessage"></p>
+            </div>
+
+        </section>
+
+        <!-- HISTORY -->
+        <section class="panel">
+            <h2>📜 Scan History</h2>
+            <div id="history">
+                <p>No scans yet.</p>
+            </div>
+        </section>
+
+        <p id="message" class="message">
+            Initializing AI system...
+        </p>
+
+    </main>
+
+    <footer>
+        <p>AI Emotion & Video Analyzer</p>
+        <p>Facial expressions are estimates, not proof of actual feelings or intentions.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
